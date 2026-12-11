@@ -4,7 +4,7 @@ const morgan = require('morgan');
 const fs = require('fs');
 const path = require('path');
 const app = express();
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 8080;
 
 app.use(express.json());
 
@@ -34,6 +34,8 @@ app.get('/metrics', (req, res) => res.json({
     memory: process.memoryUsage(),
     cpu: process.cpuUsage()
 }));
+
+app.get('/', (req, res) => res.json({status: 200, message: 'Inventory server is running'}));
 
 app.get('/products', (req, res) => res.json(products));
 

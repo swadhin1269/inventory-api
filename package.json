@@ -1,11 +1,10 @@
 {
   "name": "inventory-api",
   "version": "1.0.0",
-  "main": "server.js",
+  "main": "src/server.js",
   "scripts": {
-    "start": "node server.js",
-    "test": "node test.js",
-    "build": "mkdir -p dist && cp server.js dist/server.js"
+    "start": "node src/server.js",
+    "build": "mkdir -p dist && cp src/server.js dist/server.js"
   },
   "dependencies": {
     "dotenv": "^16.4.5",
