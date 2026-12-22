@@ -5,36 +5,49 @@ on:
   push:
     branches:
       - main
+  pull_request:
 
 permissions:
   contents: read
 
-
 jobs:
   build:
-    name: Build and Validate
+    name: Build ${{ matrix.service }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service:
+          - inventory-service
+          - product-service
+          - order-service
+          - supplier-service
+          - warehouse-service
+          - notification-service
 
     steps:
-      - name: Checkout source code
+      - name: Checkout source
         uses: actions/checkout@v4
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
           cache: npm
+          cache-dependency-path: services/${{ matrix.service }}/package-lock.json
 
-      - name: Install dependencies
+      - name: Install ${{ matrix.service }} dependencies
+        working-directory: services/${{ matrix.service }}
         run: npm ci
 
-      - name: Build application
+      - name: Build ${{ matrix.service }}
+        working-directory: services/${{ matrix.service }}
         run: npm run build
 
-      - name: Upload build artifact
+      - name: Upload ${{ matrix.service }} artifact
         uses: actions/upload-artifact@v4
         with:
-          name: inventory-api-build
-          path: dist/
+          name: ${{ matrix.service }}-build
+          path: services/${{ matrix.service }}/dist/
           if-no-files-found: error
           retention-days: 7
